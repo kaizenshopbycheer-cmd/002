@@ -154,7 +154,7 @@ $('#mq').textContent = "🎀 MallowSync รับทำเซิร์ฟ Discor
 
 
 function burst(x,y,n,d=120){ for(let i=0;i<n;i++){ const s=document.createElement('span'); s.className='fx';
-  s.textContent=['🌸','🤍'][Math.random()*5|0]; s.style.left=x+'px'; s.style.top=y+'px';
+  s.textContent=['🌸','🤍'][Math.random()*2|0]; s.style.left=x+'px'; s.style.top=y+'px';
   s.style.setProperty('--x',(Math.random()-.5)*d*3+'px'); s.style.setProperty('--y',(Math.random()-.5)*d*3+'px');
   document.body.append(s); setTimeout(()=>s.remove(),1000); } }
 
@@ -168,8 +168,8 @@ $('#mallow').onclick = e => { e.currentTarget.classList.add('squish'); setTimeou
 
 const price = () => +form.pack.value;
 function update(){
-  const n=['name','contact','server','theme','detail'].filter(k=>form.elements[k].value.trim()).length;
-  $('#prog').style.width = n/5*100+'%';
+  const n=['name','server','theme','detail'].filter(k=>form.elements[k].value.trim()).length;
+  $('#prog').style.width = n/4*100+'%';
 }
 
 form.addEventListener('input',update); update();
@@ -198,7 +198,7 @@ online(); setInterval(online,30000);
 const say=t=>$('#say').textContent=t, rnd=a=>a[Math.random()*a.length|0];
 const open=()=>{$('#intro').classList.add('go');burst(innerWidth/2,innerHeight/2,70,260);};
 $('#intro').onclick=open; $('#intro').onkeydown=open;
-$('#mallow').addEventListener('click',()=>say(rnd(['วันนี้เก่วมากเลยน้า','ขอให้เป็นวันที่ดีน้า','สั่งงานเลยสิ 💖','วันนี้น่ารักจัง ✨'])));
+$('#mallow').addEventListener('click',()=>say(rnd(['วันนี้เก่งมากเลยน้า','ขอให้เป็นวันที่ดีน้า','สั่งงานเลยสิ 💖','วันนี้น่ารักจัง ✨'])));
 const cards=document.querySelectorAll('.card[data-v]');
 const mark=()=>cards.forEach(c=>c.classList.toggle('sel',c.dataset.v===form.pack.value));
 cards.forEach(c=>c.onclick=e=>{form.pack.value=c.dataset.v;mark();burst(e.clientX,e.clientY,24);say('เลือกเก่งมาก!')});
