@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MallowSync | รับทำเซิร์ฟเวอร์ Discord</title>
+<link href="https://fonts.googleapis.com/css2?family=Itim&family=Mali:wght@400;600&family=Zen+Maru+Gothic:wght@500;700&family=Gowun+Dodum&family=Mitr:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff6fa8;--soft:#ffd6e7;--bg:#fff4f9;--ink:#6b2746;--card:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Itim,sans-serif;color:var(--ink);background:var(--bg) radial-gradient(var(--soft) 2.5px,transparent 3px) 0 0/34px 34px;overflow-x:hidden}
+h1,h2{font-family:Mitr,sans-serif}
+main{max-width:980px;margin:auto;padding:16px}
+.banner{position:relative;text-align:center;padding:40px 16px 56px;background:linear-gradient(160deg,#ff8fbc,#ffc2dc);border-radius:36px 36px 120px 120px/36px 36px 50px 50px;color:#fff;overflow:hidden}
+h1{font-size:clamp(2.6rem,10vw,5rem);text-shadow:0 5px 0 #e2528c}
+h1 span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(4deg)}}
+#mallow{width:150px;cursor:pointer;transition:transform .25s cubic-bezier(.3,2.5,.5,1)}
+#mallow.squish{transform:scale(1.25,.7)}
+.marquee{white-space:nowrap;overflow:hidden;background:var(--pink);color:#fff;padding:8px;margin:14px 0;border-radius:99px}
+.marquee div{display:inline-block;animation:run 18s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;align-items:start}
+.box{background:var(--card);border:3px solid var(--soft);border-radius:28px;padding:20px;box-shadow:0 8px 0 var(--soft)}
+h2{font-size:1.3rem;margin-bottom:10px}
+input,textarea,select{width:100%;font:inherit;color:inherit;padding:11px 14px;margin:5px 0 12px;border:2px solid var(--soft);border-radius:16px;background:var(--bg)}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--pink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chips button,.send,#sound{font:inherit;cursor:pointer;border-radius:99px;border:2px solid var(--pink);background:#fff;color:var(--ink);padding:8px 14px}
+.chips button[aria-pressed=true]{background:var(--pink);color:#fff;transform:rotate(-3deg) scale(1.06)}
+.send{width:100%;background:var(--pink);color:#fff;font-size:1.3rem;box-shadow:0 6px 0 #d94b84}
+.send:active{transform:translateY(5px);box-shadow:none}
+.send:disabled{opacity:.6}
+.discord{background:#fff;position:sticky;top:10px}
+.ch{padding:6px 12px;border-radius:12px;background:var(--bg);margin:5px 0;animation:pop .4s cubic-bezier(.3,2,.5,1)}
+@keyframes pop{from{transform:scale(0)}}
+#price{font:600 2rem Mitr;color:#d93f7d}
+.bar{height:14px;background:var(--soft);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--pink) 0 10px,#ff9cc4 10px 20px);transition:width .4s}
+.fx{position:fixed;pointer-events:none;z-index:9;animation:fly 1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,200%);background:var(--ink);color:#fff;padding:14px 22px;border-radius:99px;transition:.5s;z-index:10;width:max-content;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}
+.grid{display:block;max-width:640px;margin:auto}
+body{animation:sky 12s ease-in-out infinite alternate;background-color:#fff4f9}
+@keyframes sky{to{background-color:#ffe3f0}}
+.banner{background:linear-gradient(120deg,#ff7eb3,#ffc2dc,#e9b8ff,#ff9ac4);background-size:300% 300%;animation:flow 7s ease infinite alternate;box-shadow:0 12px 0 var(--soft),0 0 50px #ff9cc488}
+@keyframes flow{to{background-position:100% 100%}}
+#mallow{width:190px;filter:drop-shadow(0 10px 8px #a0306055)}
+.cloud{position:absolute;font-size:3rem;animation:drift 14s linear infinite;left:-70px}
+@keyframes drift{to{left:110%}}
+#say{display:inline-block;background:#fff;color:var(--ink);border-radius:20px;padding:6px 16px;margin:6px}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:8}
+h2.t{text-align:center;font-size:1.8rem;margin:36px 0 16px;color:#d93f7d}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:28px}
+.card{font:inherit;color:inherit;cursor:pointer;background:#ffffffcc;border:3px solid #fff;border-radius:32px;padding:22px;box-shadow:0 10px 0 var(--soft),0 0 24px #ff8fbc66;transition:transform .15s}
+.card b{display:block;font:600 2rem Mitr}.card i{display:block;font-size:4rem;font-style:normal;animation:bob 2s infinite}
+.card.sel{background:linear-gradient(#fff,#ffd0e4);border-color:var(--pink)}
+.send{background:linear-gradient(90deg,#ff6fa8,#c58bff,#ff9a8b,#ff6fa8);background-size:300%;animation:flow 3s linear infinite alternate}
+#gacha{width:100%;margin-bottom:12px}
+#intro{position:fixed;inset:0;z-index:20;background:#ff8fbc;display:grid;place-content:center;text-align:center;color:#fff;font:600 2rem Mitr;cursor:pointer;transition:clip-path .9s;clip-path:circle(150%)}
+#intro span{font-size:6rem;animation:bob 1s infinite}
+#intro.go{clip-path:circle(0);pointer-events:none}
+.bal{position:fixed;bottom:-70px;font-size:3.2rem;z-index:7;border:0;background:none;cursor:pointer;animation:up 9s linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(20deg)}}
+.mail{position:fixed;left:50%;top:60%;font-size:7rem;z-index:11;pointer-events:none;animation:mail 1.6s ease-in forwards}
+@keyframes mail{30%{transform:translate(-50%,-50%) scale(1.3) rotate(-10deg)}to{transform:translate(60vw,-90vh) scale(.2) rotate(30deg)}}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.card{position:relative;overflow:hidden;border:4px solid transparent;background:linear-gradient(#fff,#fff0f7) padding-box,linear-gradient(135deg,#ff6fa8,#ffd6e7,#c58bff,#ff6fa8) border-box}
+.card::before{content:"🎀";position:absolute;top:6px;right:10px;font-size:1.5rem}
+.card::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-70%;background:linear-gradient(100deg,transparent,#ffb3d166,transparent);transform:skewX(-20deg);animation:shine 3.5s infinite}
+@keyframes shine{60%,100%{left:140%}}
+.card i img{display:block;width:100%;border-radius:18px}
+.card b{color:#d93f7d;text-shadow:0 3px 0 var(--soft)}
+.card.sel{background:linear-gradient(#ffe0ee,#ffc6de) padding-box,linear-gradient(135deg,#d93f7d,#c58bff) border-box}
+.poster{display:block;max-width:100%;margin:0 auto 18px;border-radius:28px;border:5px solid #fff;box-shadow:0 0 30px #ff8fbc}
+.live,.note{display:block;text-align:center;background:#fff;border:3px dashed var(--pink);border-radius:24px;padding:12px;margin:0 auto 20px;max-width:640px}
+.live b,.live span{display:block}
+/* princess theme */
+:root{--pink:#f48fb8;--soft:#fbdcea;--bg:#fffafc;--ink:#84506a}
+body{font-family:Mali,"Gowun Dodum",sans-serif;background-image:linear-gradient(90deg,#f9c9dd33 50%,transparent 0),linear-gradient(#f9c9dd33 50%,transparent 0);background-size:44px 44px}
+h1,h2,.card b,#intro{font-family:"Zen Maru Gothic",Mali,sans-serif}
+.banner{background:linear-gradient(135deg,#ffc4da,#ffe4ef,#e8d4ff,#ffd0e2);background-size:300% 300%;color:var(--ink);border:6px solid #fff;outline:3px dashed #f7b3cf;outline-offset:6px;border-radius:200px 200px 36px 36px/110px 110px 36px 36px}
+h1{color:#fff;text-shadow:0 4px 0 #f48fb8,0 0 22px #fff}
+.banner::after{content:"ようこそ ♡ 어서오세요";display:block;margin-top:10px;letter-spacing:.08em}
+.box,.live,.note{position:relative;border:2px solid #f7bdd5;box-shadow:0 0 0 6px #fff,0 0 0 8px #fbdcea,0 14px 34px #f48fb840}
+.live,.note{margin-bottom:30px}
+.box{padding-top:58px;overflow:hidden}
+.box::before{content:"♡ princess_order.exe      ─ □ ✕";white-space:pre;position:absolute;inset:0 0 auto;padding:9px 16px;background:linear-gradient(90deg,#ffc4da,#e8d4ff);color:#fff;font-weight:600}
+.card{border-radius:100px 100px 28px 28px}
+.card::before{content:"👑";left:0;right:0;top:4px;text-align:center}
+.card i{margin-top:14px}
+h2.t::before,h2.t::after{content:" ୨୧ ";color:var(--pink)}
+.marquee{background:#fff;color:#d9659a;border:2px dotted var(--pink)}
+.send,.chips button[aria-pressed=true]{background-color:#f48fb8;box-shadow:0 5px 0 #e27aa5,inset 0 0 0 2px #fff}
+#intro{background:radial-gradient(#fff 8%,transparent 9%) 0 0/36px 36px,#f9b4d0}
+.twinkle{position:fixed;pointer-events:none;color:#f6a5c6;animation:twinkle 2.4s ease-in-out infinite;z-index:6}
+@keyframes twinkle{50%{opacity:.15;transform:scale(1.7) rotate(40deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fx{display:none}}
+</style>
+</head>
+<body>
+<div id="intro" role="button" tabindex="0"><span>🦢</span>MallowSync<br>แตะเพื่อเปิดร้าน</div>
+<canvas id="sky"></canvas>
+<main>
+<header class="banner">
+  <span class="cloud" style="top:20px">☁️</span><span class="cloud" style="top:45%;animation-delay:-7s">🎀</span>
+  <svg id="mallow" viewBox="0 0 120 110" role="img" aria-label="โลโก้น้องมาร์ชเมลโลว์">
+    <rect x="15" y="20" width="90" height="80" rx="34" fill="#fff"/>
+    <path d="M42 24 24 4l-4 28zM78 24 96 4l4 28z" fill="#ff6fa8"/>
+    <g fill="#6b2746"><circle class="eye" cx="45" cy="56" r="6"/><circle class="eye" cx="75" cy="56" r="6"/></g>
+    <path d="M50 70q10 11 20 0" stroke="#6b2746" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M40 22 36 3l14 10L60 0l10 13L84 3l-4 19z" fill="#ffd76a" stroke="#fff" stroke-width="3"/><circle cx="60" cy="13" r="4" fill="#ff6fa8"/>
+    <g fill="#ffb3d1"><circle cx="32" cy="70" r="7"/><circle cx="88" cy="70" r="7"/></g>
+  </svg>
+  <div id="say" aria-live="polite">ลองจิ้มเค้าสิ~</div>
+  <h1 aria-label="MallowSync"></h1>
+  <p>ยินดีต้อนรับลูกค้าที่น่ารักทุกท่านะคะ</p>
+  <p id="online">🟢 สามารถบรีฟได้เลยน้า</p>
+</header>
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<h2 class="t">𓄲 MallowSync เรทสั่งทำเซิร์ฟเวอร์</h2>
+<img class="poster" src="banner.png" alt="ป้ายร้าน MallowSync" onerror="this.remove()">
+<div class="live" aria-live="polite"><b id="queue">💗 เปิดรับออเดอร์</b><span id="clock"></span></div>
+<div class="cards"><button type="button" class="card" data-v="49"><i>🐰<img src="49.png" alt="" onload="this.parentNode.firstChild.textContent=''" onerror="this.remove()"></i>ดิสส่วนตัว<b>49.-</b><small>จิ้มเพื่อเลือก ♡</small></button><button type="button" class="card" data-v="99"><i>⚔️<img src="99.png" alt="" onload="this.parentNode.firstChild.textContent=''" onerror="this.remove()"></i>ดิสแก๊ง / กิลด์<b>99.-</b><small>จิ้มเพื่อเลือก ♡</small></button><button type="button" class="card" data-v="119"><i>🛍️<img src="119.png" alt="" onload="this.parentNode.firstChild.textContent=''" onerror="this.remove()"></i>ดิสร้านค้า<b>119.-</b><small>จิ้มเพื่อเลือก ♡</small></button><button type="button" class="card" data-v="149"><i>🎥<img src="149.png" alt="" onload="this.parentNode.firstChild.textContent=''" onerror="this.remove()"></i>ดิสสตรีมเมอร์<b>149.-</b><small>จิ้มเพื่อเลือก ♡</small></button><button type="button" class="card" data-v="179"><i>🫂<img src="179.png" alt="" onload="this.parentNode.firstChild.textContent=''" onerror="this.remove()"></i>ดิสคอมมูนิตี้<b>179.-</b><small>จิ้มเพื่อเลือก ♡</small></button><button type="button" class="card" data-v="199"><i>👑<img src="199.png" alt="" onload="this.parentNode.firstChild.textContent=''" onerror="this.remove()"></i>ดิสประเทศ<b>199.-</b><small>จิ้มเพื่อเลือก ♡</small></button></div>
+<p class="note">⏰ ได้งานวันที่สั่ง หากคิวเยอะจะรอ 1 วัน</p>
+<div class="grid">
+<form class="box" id="form">
+  <h2>💌 ส่งบรีฟให้ร้าน</h2>
+  <div class="bar"><i id="prog"></i></div>
+  <label>เลข Ticket ที่กดมา<input name="name" required maxlength="50"></label>
+  <label>ชื่อเซิร์ฟเวอร์<input name="server" required maxlength="60"></label>
+  <label>แพ็กเกจ
+    <select name="pack"><option value="49">ดิสส่วนตัว 49.-</option><option value="99">ดิสแก๊ง / กิลด์ 99.-</option><option value="119">ดิสร้านค้า 119.-</option><option value="149">ดิสสตรีมเมอร์ 149.-</option><option value="179">ดิสคอมมูนิตี้ 179.-</option><option value="199">ดิสประเทศ 199.-</option></select></label>
+  <label>ธีมที่อยากได้<input name="theme" maxlength="100" placeholder="เช่น แนวเกาหลีน่ารักๆ"></label>
+  <label>รายละเอียดเพิ่มเติม<textarea name="detail" rows="3" maxlength="800"></textarea></label>
+  <button class="send">ส่งบรีฟให้แอดมิน</button>
+</form>
+
+</div>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+// ===== แก้ 2 ค่านี้ =====
+const API = "https://mallowsync.kaizenshopbycheer.workers.dev/";       // URL ของ Cloudflare Worker (ห้ามใส่ลิงก์เว็บฮุคตรงนี้)
+const GUILD_ID = "1582786257724117166";  // ไอดีเซิร์ฟร้าน (ต้องเปิด Server Widget)
+
+const $ = s => document.querySelector(s), form = $('#form');
+
+[..."MallowSync"].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.animationDelay=i*.1+'s';$('h1').append(s)});
+$('#mq').textContent = "🎀 MallowSync รับทำเซิร์ฟ Discord ✿ ตกแต่งห้อง ✿ ตั้งค่าบอท ✿ จัดยศ 🍡 ".repeat(4);
+
+
+function burst(x,y,n,d=120){ for(let i=0;i<n;i++){ const s=document.createElement('span'); s.className='fx';
+  s.textContent=['🌸','🤍'][Math.random()*5|0]; s.style.left=x+'px'; s.style.top=y+'px';
+  s.style.setProperty('--x',(Math.random()-.5)*d*3+'px'); s.style.setProperty('--y',(Math.random()-.5)*d*3+'px');
+  document.body.append(s); setTimeout(()=>s.remove(),1000); } }
+
+let last=0;
+addEventListener('pointermove', e => {
+  if(Date.now()-last>80){ last=Date.now(); burst(e.clientX,e.clientY,1,25); }
+  const r=$('#mallow').getBoundingClientRect(), a=Math.atan2(e.clientY-r.y-r.height/2, e.clientX-r.x-r.width/2);
+  document.querySelectorAll('.eye').forEach(y=>y.style.transform=`translate(${Math.cos(a)*4}px,${Math.sin(a)*4}px)`);
+});
+$('#mallow').onclick = e => { e.currentTarget.classList.add('squish'); setTimeout(()=>$('#mallow').classList.remove('squish'),200); burst(e.clientX,e.clientY,14);  };
+
+const price = () => +form.pack.value;
+function update(){
+  const n=['name','contact','server','theme','detail'].filter(k=>form.elements[k].value.trim()).length;
+  $('#prog').style.width = n/5*100+'%';
+}
+
+form.addEventListener('input',update); update();
+
+let timer;
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(timer); timer=setTimeout(()=>el.classList.remove('on'),4500); }
+
+form.onsubmit = async e => {
+  e.preventDefault();
+  const btn=$('.send'); btn.disabled=true; btn.textContent='กำลังส่ง... 💨';
+  const data={...Object.fromEntries(new FormData(form)), pack:form.pack.selectedOptions[0].text, price:price()};
+  try{
+    if(API){ const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+      if(!r.ok) throw new Error(r.status); }
+    toast(API?'ส่งถึงร้านแล้วน้า 💖 รอแอดมินทักกลับได้เลย':'โหมดทดลอง: ยังไม่ได้ส่งจริง ใส่ URL ใน API ก่อนน้า');
+    burst(innerWidth/2,innerHeight/2,60,220); 
+  }catch(err){ toast(err.message==='429'?'ส่งถี่ไปนิด รอ 1 นาทีแล้วลองใหม่นะ':'ส่งไม่สำเร็จ ข้อมูลยังอยู่ ลองกดส่งอีกครั้งนะ'); }
+  btn.disabled=false; btn.textContent='ส่งบรีฟให้แอดมิน 🚀';
+};
+
+async function online(){ if(!GUILD_ID) return;
+  try{ const d=await (await fetch(`https://discord.com/api/guilds/${GUILD_ID}/widget.json`)).json();
+    if(d.presence_count!=null) $('#online').textContent=`🟢 ออนไลน์ในเซิร์ฟร้านตอนนี้ ${d.presence_count} คน`; }catch{} }
+online(); setInterval(online,30000);
+
+const say=t=>$('#say').textContent=t, rnd=a=>a[Math.random()*a.length|0];
+const open=()=>{$('#intro').classList.add('go');burst(innerWidth/2,innerHeight/2,70,260);};
+$('#intro').onclick=open; $('#intro').onkeydown=open;
+$('#mallow').addEventListener('click',()=>say(rnd(['วันนี้เก่วมากเลยน้า','ขอให้เป็นวันที่ดีน้า','สั่งงานเลยสิ 💖','วันนี้น่ารักจัง ✨'])));
+const cards=document.querySelectorAll('.card[data-v]');
+const mark=()=>cards.forEach(c=>c.classList.toggle('sel',c.dataset.v===form.pack.value));
+cards.forEach(c=>c.onclick=e=>{form.pack.value=c.dataset.v;mark();burst(e.clientX,e.clientY,24);say('เลือกเก่งมาก!')});
+form.pack.onchange=mark; mark();
+document.querySelectorAll('.card[data-v],.banner').forEach(el=>{
+  el.onpointermove=e=>{const r=el.getBoundingClientRect();el.style.transform=`perspective(700px) rotateY(${((e.clientX-r.x)/r.width-.5)*14}deg) rotateX(${(.5-(e.clientY-r.y)/r.height)*14}deg)`};
+  el.onpointerleave=()=>el.style.transform=''});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cv=$('#sky'),cx=cv.getContext('2d');
+const fit=()=>{cv.width=innerWidth;cv.height=innerHeight};fit();addEventListener('resize',fit);
+const petals=Array.from({length:45},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:4+Math.random()*7,v:.4+Math.random()}));
+(function draw(t=0){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='#ffb7d199';
+  for(const p of petals){p.y=(p.y+p.v)%(cv.height+20);const x=p.x+Math.sin(t/900+p.r)*25;cx.beginPath();cx.ellipse(x,p.y,p.r,p.r/1.8,t/700+p.r,0,7);cx.fill()}
+  if(!calm)requestAnimationFrame(draw)})();
+let pops=0;
+if(!calm)setInterval(()=>{if(document.hidden)return;const b=document.createElement('button');b.className='bal';b.textContent='🎈';b.setAttribute('aria-label','ลูกโป่ง');
+  b.style.left=Math.random()*90+'vw';b.onclick=e=>{burst(e.clientX,e.clientY,20);say(`แตกแล้ว ${++pops} ลูก 🎈`);b.remove()};
+  document.body.append(b);setTimeout(()=>b.remove(),9000)},2500);
+const oldToast=toast;
+toast=t=>{oldToast(t);if(/ส่งถึง|ทดลอง/.test(t)){const m=document.createElement('div');m.className='mail';m.textContent='💌';document.body.append(m);setTimeout(()=>m.remove(),1600);
+  for(let i=1;i<6;i++)setTimeout(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight*.6,35,200),i*300)}};
+
+const tick=()=>$('#clock').textContent='🕒 '+new Date().toLocaleString('th-TH',{timeZone:'Asia/Bangkok',dateStyle:'full',timeStyle:'medium'});
+tick();setInterval(tick,1000);
+async function queue(){if(!API)return;
+  try{const {queue:q}=await (await fetch(API,{cache:'no-store'})).json();
+    $('#queue').textContent=q>=5?`⏳ คิวเยอะ (${q} คิว) รอ 1 วันน้า`:`💗 ว่างรับงาน (${q} คิว) ได้งานวันที่สั่ง`;
+  }catch{$('#queue').textContent='💬 เช็กคิวไม่ได้ ทักถามร้านได้เลย'}}
+queue();setInterval(queue,15000);
+for(let i=0;i<24;i++){const s=document.createElement('span');s.className='twinkle';s.textContent=rnd(['✦','♡','✧','୨୧']);s.style.cssText=`left:${Math.random()*96}vw;top:${Math.random()*96}vh;animation-delay:${-Math.random()*3}s;font-size:${12+Math.random()*16}px`;document.body.append(s)}
+</script>
+</body>
+</html>
